@@ -8,4 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class Scholarship extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'description',
+        'slots',
+    ];
+
+    public function applications()
+    {
+        return $this->hasMany(Application::class);
+    }
 }
