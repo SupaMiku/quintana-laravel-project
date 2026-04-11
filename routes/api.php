@@ -34,7 +34,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/reports', [ReportController::class, 'index']);
     Route::get('/reports/dashboard', [ReportController::class, 'dashboard']);
     Route::get('/reports/applicants', [ReportController::class, 'applicantsReport']);
+    Route::get('/reports/applicants/export/pdf', [ReportController::class, 'exportApplicantsReportPdf']);
     Route::get('/reports/approved-scholars', [ReportController::class, 'approvedScholarsReport']);
+    Route::get('/reports/approved-scholars/export/pdf', [ReportController::class, 'exportApprovedScholarsReportPdf']);
     Route::get('/reports/pending-applications', [ReportController::class, 'pendingApplicationsReport']);
     Route::get('/reports/{id}', [ReportController::class, 'show']);
     Route::delete('/reports/{id}', [ReportController::class, 'destroy']);
